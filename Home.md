@@ -23,4 +23,17 @@ The table below compares some commonly-used CSS selectors with the equivalent XP
 Using PhpGt/CssXPath
 --------------------
 
-// TODO.
+1. Use Composer to install CssXPath as a dependency: `composer require phpgt/cssxpath`.
+2. Include the `Gt\CssXPath\Translator` class in your code.
+3. Construct a new `Translator`, passing in the CSS selector as the one and only parameter.
+4. Cast `Translator` to a string to obtain the XPath query.
+
+Example:
+
+```php
+use Gt\CssXPath\Translator;
+
+$translator = new Translator(".create-new button[value=submit]");
+echo $translator;
+```
+
