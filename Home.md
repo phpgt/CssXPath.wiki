@@ -37,3 +37,21 @@ $translator = new Translator(".create-new button[value=submit]");
 echo $translator;
 ```
 
+Using with a DOM Document
+-------------------------
+
+A common use case for translating a CSS selector to an XPath query is when working with a DOM Document. PHP's native `DOMDocument` class comes with the [`DOMXPath` functionality][domxpath], which uses XPath queries to traverse a document. To extend functionality of DOMDocument to something similar to [the modern DOM specification][modern-dom], functions `querySelector` and `querySelectorAll` can be used to traverse the document using CSS selectors.
+
+This functionality is implemented in [PhpGt/Dom][gt-dom] to enable the following functionality:
+
+```php
+$document = new HTMLDocument($html);
+$title = $document->querySelector("body>section header h1");
+$title->textContent = "Hello, DOM!";
+```
+
+For more information, see https://www.php.gt/dom
+
+[domxpath]: https://www.php.net/manual/en/class.domxpath.php
+[modern-dom]: https://dom.spec.whatwg.org/
+[gt-dom]: https://www.php.gt/dom
