@@ -8,9 +8,19 @@ Some tools, such as PHP's `DOMDocument`, require the use of XPath queries to tra
 Comparing CSS selectors with equivalent XPath queries
 -----------------------------------------------------
 
+CSS selectors are often easier to read and write, and are often much more terse compared to XPath queries. This is because an XPath query has much more power and flexibility, but more often than not a CSS selector can achieve the goal of selecting the element(s) the developer needs.
+
+The table below compares some commonly-used CSS selectors with the equivalent XPath queries: 
+
 | CSS                                | XPath                               |
 |------------------------------------|-------------------------------------|
 | `p`                                | `.//p`                              |
 | `form label>span`                  | `.//form//label/span`               |
 | `body>header nav li>a`             | `.//body/header//nav//li/a`         |
 | `.create-new button[value=submit]` | `.//*[contains(concat(" ",normalize-space(@class)," ")," create-new ")]//button[@value="submit"]` |
+| `#menu nav[selected] li.highlight` | `.//*[@id="menu"]//nav[@selected]//li[contains(concat(" ",normalize-space(@class)," ")," highlight ")]` |
+
+Using PhpGt/CssXPath
+--------------------
+
+// TODO.
