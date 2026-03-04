@@ -1,57 +1,67 @@
 Introduction
-------------
+============
 
-Both CSS selectors and XPath queries achieve the same goal: obtaining a reference to one or more elements within a document, by using a "locator" string, but CSS selectors are generally simpler than XPath queries, and with their widespread use within web browsers for styling content, CSS selectors are typically understood by a lot more developers.
+Both CSS selectors and XPath queries help us find elements in a document, but CSS selectors are usually easier to read and write. The challenge is that tools like `DOMXPath` expect XPath strings, not CSS selectors.
 
-Some tools, such as PHP's `DOMDocument`, require the use of XPath queries to traverse the trees of elements. So in order to be able to use CSS selectors within a DOM Document, a CSS selector needs to be translated into an XPath query. This is exactly what PhpGt/CssXPath does.
+`phpgt/CssXPath` bridges that gap by translating selector syntax such as `.menu li.selected > a` into the equivalent XPath query.
 
-Comparing CSS selectors with equivalent XPath queries
------------------------------------------------------
+What this project is for
+========================
 
-CSS selectors are often easier to read and write, and are often much more terse compared to XPath queries. This is because an XPath query has much more power and flexibility, but more often than not a CSS selector can achieve the goal of selecting the element(s) the developer needs.
+Use this repository when we want modern selector-style traversal on top of PHP's DOM tooling.
 
-The table below compares some commonly-used CSS selectors with the equivalent XPath queries: 
+Typical use cases:
 
-| CSS                                | XPath                               |
-|------------------------------------|-------------------------------------|
-| `p`                                | `.//p`                              |
-| `form label>span`                  | `.//form//label/span`               |
-| `body>header nav li>a`             | `.//body/header//nav//li/a`         |
-| `.create-new button[value=submit]` | `.//*[contains(concat(" ",normalize-space(@class)," ")," create-new ")]//button[@value="submit"]` |
-| `#menu nav[selected] li.highlight` | `.//*[@id="menu"]//nav[@selected]//li[contains(concat(" ",normalize-space(@class)," ")," highlight ")]` |
++ Implementing `querySelector`-style helpers.
++ Using CSS selectors in existing `DOMXPath` code.
++ Writing tests against HTML/XML documents with terse selectors.
 
-Using PhpGt/CssXPath
---------------------
+> [!IMPORTANT]
+> php.gt/WebEngine heavily uses the Document Object Model (DOM), and HTMLDocument functions such as `querySelectorAll()` take CSS selectors to easily traverse the document.
+>
+> All of the functionality within this CssXPath is automatically included within WebEngine via the php.gt/Dom repository.
+> 
+> To use CSS selectors within WebEngine, you don't need to require this library yourself - it's included by default, so you should only ever need CssXPath if you're building your own library working with the DOM document.
 
-1. Use Composer to install CssXPath as a dependency: `composer require phpgt/cssxpath`.
-2. Include the `Gt\CssXPath\Translator` class in your code.
-3. Construct a new `Translator`, passing in the CSS selector as the one and only parameter.
-4. Cast `Translator` to a string to obtain the XPath query.
-
-Example:
+Quick example
+=============
 
 ```php
+use DOMDocument;
+use DOMXPath;
 use Gt\CssXPath\Translator;
 
-$translator = new Translator(".create-new button[value=submit]");
-echo $translator;
+$html = <<<HTML
+<nav class="c-menu">
+	<ul>
+		<li class="selected"><a href="/blog">Blog</a></li>
+	</ul>
+</nav>
+HTML;
+
+$document = new DOMDocument();
+$document->loadHTML($html);
+
+$xpath = new DOMXPath($document);
+$links = $xpath->query(new Translator("nav.c-menu li.selected>a"));
+
+echo $links->item(0)?->textContent; // Blog
 ```
 
-Using with a DOM Document
--------------------------
+What's covered in this guide?
+=============================
 
-A common use case for translating a CSS selector to an XPath query is when working with a DOM Document. PHP's native `DOMDocument` class comes with the [`DOMXPath` functionality][domxpath], which uses XPath queries to traverse a document. To extend functionality of DOMDocument to something similar to [the modern DOM specification][modern-dom], functions `querySelector` and `querySelectorAll` can be used to traverse the document using CSS selectors.
++ [[Quick start]]
++ [[Using with DOMDocument]]
++ [[Selector syntax]]
++ [[Attribute selectors]]
++ [[Pseudo selectors]]
++ [[HTML mode and XML mode]]
++ [[Prefixes and advanced usage]]
 
-This functionality is implemented in [PhpGt/Dom][gt-dom] to enable the following functionality:
+Support
+=======
 
-```php
-$document = new HTMLDocument($html);
-$title = $document->querySelector("body>section header h1");
-$title->textContent = "Hello, DOM!";
-```
+Report bugs and suggest features on the [Github issue tracker](https://github.com/PhpGt/CssXPath/issues).
 
-For more information, see https://www.php.gt/dom
-
-[domxpath]: https://www.php.net/manual/en/class.domxpath.php
-[modern-dom]: https://dom.spec.whatwg.org/
-[gt-dom]: https://www.php.gt/dom
+Continue to [[Quick start]].
