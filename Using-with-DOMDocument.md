@@ -44,4 +44,6 @@ echo new Translator("h1, p");
 
 This lets us fetch mixed sets of nodes using a single query.
 
-Next: [[Selector syntax]].
+---
+
+Next up, we'll learn the [[selector syntax]].

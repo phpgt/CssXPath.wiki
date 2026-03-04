@@ -29,4 +29,6 @@ You can also call `asXPath()` if you prefer an explicit method name:
 $xpath = (new Translator(".c-menu li.selected"))->asXPath();
 ```
 
-Next: [[Using with DOMDocument]].
+---
+
+Next, we'll learn about [[using with DOMDocument]].

@@ -41,4 +41,6 @@ Current scope
 
 This repository is intentionally lightweight and dependency-free. It focuses on a practical subset of CSS selectors commonly used for DOM traversal and `querySelector`-style APIs.
 
+---
+
 Return to [[Home]].

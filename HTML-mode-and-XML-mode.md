@@ -37,4 +37,6 @@ Important loading note
 
 For XML behaviour, load content as XML (`load`, `loadXML`, or `loadXMLFile`) rather than HTML loaders (`loadHTML`, `loadHTMLFile`), because HTML loaders normalise names.
 
-Continue to [[Prefixes and advanced usage]].
+---
+
+Continue to [[prefixes and advanced usage]].

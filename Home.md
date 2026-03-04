@@ -64,4 +64,6 @@ Support
 
 Report bugs and suggest features on the [Github issue tracker](https://github.com/PhpGt/CssXPath/issues).
 
+---
+
 Continue to [[Quick start]].

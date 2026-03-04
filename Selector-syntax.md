@@ -37,4 +37,6 @@ Notes
 + Multiple class selectors can be chained (`.a.b.c`).
 + Multiple selectors can be grouped with commas (`h1, p, a.button`).
 
-Continue with [[Attribute selectors]].
+---
+
+Continue learning about [[attribute selectors]].

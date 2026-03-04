@@ -45,4 +45,6 @@ Limitations
 
 Only the pseudo selectors listed above are implemented. If we use an unsupported pseudo selector, it is not translated into an XPath predicate.
 
-Next: [[HTML mode and XML mode]].
+---
+
+Work with different document types with [[HTML mode and XML mode]].

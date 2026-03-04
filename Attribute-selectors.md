@@ -38,4 +38,6 @@ Special cases
 + Values containing square brackets are supported, such as:
   `[name='choice[]']`.
 
-Next: [[Pseudo selectors]].
+---
+
+Continue learning about [[pseudo selectors]].
