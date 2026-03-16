@@ -19,7 +19,7 @@ Typical use cases:
 > [!IMPORTANT]
 > php.gt/WebEngine heavily uses the Document Object Model (DOM), and HTMLDocument functions such as `querySelectorAll()` take CSS selectors to easily traverse the document.
 >
-> All of the functionality within this CssXPath is automatically included within WebEngine via the php.gt/Dom repository.
+> All of the functionality within this CssXPath is automatically included within WebEngine via the PHP.GT/Dom repository.
 > 
 > To use CSS selectors within WebEngine, you don't need to require this library yourself - it's included by default, so you should only ever need CssXPath if you're building your own library working with the DOM document.
 
