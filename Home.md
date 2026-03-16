@@ -67,3 +67,5 @@ Report bugs and suggest features on the [Github issue tracker](https://github.co
 ---
 
 Continue to [[Quick start]].
+
+[dom]: https://php.gt/dom
