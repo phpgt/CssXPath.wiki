@@ -29,7 +29,7 @@ Quick example
 ```php
 use DOMDocument;
 use DOMXPath;
-use Gt\CssXPath\Translator;
+use GT\CssXPath\Translator;
 
 $html = <<<HTML
 <nav class="c-menu">
